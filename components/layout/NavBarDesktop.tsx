@@ -1,3 +1,6 @@
+import BrandLogo from '../layout/BrandLogo';
+
+
 interface NavBarDesktopProps {
   activeCount: number;
   totalCount: number;
@@ -69,8 +72,17 @@ export default function NavBarDesktop({
     >
       {/* Left: wordmark + badge */}
       <div className="flex items-center gap-3">
-        <span className="text-2xl" aria-hidden="true">🛒</span>
+        {/* 
+        <span className="text-2xl" aria-hidden="true">🛒</span> 
         <span className="text-xl font-semibold text-gray-900 tracking-tight">Just Get</span>
+
+        
+        */}
+
+              <BrandLogo size={44} priority />
+              <span className="text-3xl font-semibold leading-none text-gray-900">Just Get</span>
+          
+
         <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold text-white" style={{ background: 'var(--color-primary)' }}>
           {activeCount}/{totalCount}
         </span>
