@@ -103,7 +103,7 @@ export default function ItemTile({ item, deleteMode, onToggle, onDelete }: ItemT
 
       {/* Emoji */}
       <span
-        className="text-4xl md:text-2xl leading-none"
+        className="text-5xl md:text-4xl leading-none"
         aria-hidden="true"
       >
         {item.emoji}

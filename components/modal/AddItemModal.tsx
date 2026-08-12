@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { DEFAULT_EMOJI } from '../../lib/emojiData';
+import { DEFAULT_EMOJI, EmojiEntry, findEmojiForItemName } from '../../lib/emojiData';
 import EmojiPicker from './EmojiPicker';
 import ItemNameInput from './ItemNameInput';
 
@@ -21,6 +21,7 @@ interface AddItemModalProps {
 export default function AddItemModal({ isOpen, onClose, onAdd }: AddItemModalProps) {
   const [inputValue, setInputValue] = useState('');
   const [selectedEmoji, setSelectedEmoji] = useState(DEFAULT_EMOJI);
+  const [hasManualEmojiSelection, setHasManualEmojiSelection] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   // Holds the element that had focus before the modal opened so we can restore it on close.
   const returnFocusRef = useRef<Element | null>(null);
@@ -32,6 +33,7 @@ export default function AddItemModal({ isOpen, onClose, onAdd }: AddItemModalPro
     } else {
       setInputValue('');
       setSelectedEmoji(DEFAULT_EMOJI);
+      setHasManualEmojiSelection(false);
       // Return focus to the triggering element if it is focusable.
       if (returnFocusRef.current instanceof HTMLElement) {
         returnFocusRef.current.focus();
@@ -90,6 +92,19 @@ export default function AddItemModal({ isOpen, onClose, onAdd }: AddItemModalPro
     if (!trimmed) return;
     onAdd(trimmed, selectedEmoji);
     onClose();
+  }
+
+  function handleNameChange(value: string) {
+    setInputValue(value);
+    if (!hasManualEmojiSelection) {
+      setSelectedEmoji(findEmojiForItemName(value) ?? DEFAULT_EMOJI);
+    }
+  }
+
+  function handleEmojiSelect({ emoji, label }: EmojiEntry) {
+    setHasManualEmojiSelection(true);
+    setSelectedEmoji(emoji);
+    setInputValue(label);
   }
 
   function handleBackdropClick(e: React.MouseEvent<HTMLDivElement>) {
@@ -160,13 +175,13 @@ export default function AddItemModal({ isOpen, onClose, onAdd }: AddItemModalPro
         <div className="mb-4">
           <ItemNameInput
             value={inputValue}
-            onChange={setInputValue}
-            onClear={() => setInputValue('')}
+            onChange={handleNameChange}
+            onClear={() => handleNameChange('')}
           />
         </div>
 
         {/* Emoji picker */}
-        <EmojiPicker selectedEmoji={selectedEmoji} onSelect={setSelectedEmoji} />
+        <EmojiPicker selectedEmoji={selectedEmoji} onSelect={handleEmojiSelect} />
       </div>
     </div>
   );

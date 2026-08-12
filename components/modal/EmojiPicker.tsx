@@ -1,9 +1,9 @@
-import { EMOJI_CATALOGUE } from '../../lib/emojiData';
+import { EMOJI_CATALOGUE, EmojiEntry } from '../../lib/emojiData';
 import EmojiGrid from './EmojiGrid';
 
 interface EmojiPickerProps {
   selectedEmoji: string;
-  onSelect: (emoji: string) => void;
+  onSelect: (item: EmojiEntry) => void;
 }
 
 export default function EmojiPicker({ selectedEmoji, onSelect }: EmojiPickerProps) {
@@ -16,7 +16,7 @@ export default function EmojiPicker({ selectedEmoji, onSelect }: EmojiPickerProp
         <EmojiGrid
           key={group.category}
           categoryLabel={group.label}
-          emojis={group.items.map((item) => item.emoji)}
+          items={group.items}
           selectedEmoji={selectedEmoji}
           onSelect={onSelect}
         />

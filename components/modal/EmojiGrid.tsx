@@ -1,34 +1,36 @@
+import { EmojiEntry } from '../../lib/emojiData';
+
 interface EmojiGridProps {
   categoryLabel: string;
-  emojis: string[];
+  items: EmojiEntry[];
   selectedEmoji: string;
-  onSelect: (emoji: string) => void;
+  onSelect: (item: EmojiEntry) => void;
 }
 
-export default function EmojiGrid({ categoryLabel, emojis, selectedEmoji, onSelect }: EmojiGridProps) {
+export default function EmojiGrid({ categoryLabel, items, selectedEmoji, onSelect }: EmojiGridProps) {
   return (
     <div>
       <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)] mb-2 mt-4 first:mt-0">
         {categoryLabel}
       </p>
       <div className="flex flex-wrap gap-1">
-        {emojis.map((emoji) => {
-          const isSelected = emoji === selectedEmoji;
+        {items.map((item) => {
+          const isSelected = item.emoji === selectedEmoji;
           return (
             <button
-              key={emoji}
+              key={item.emoji}
               type="button"
-              onClick={() => onSelect(emoji)}
-              aria-label={emoji}
+              onClick={() => onSelect(item)}
+              aria-label={item.label}
               aria-pressed={isSelected}
               className={[
-                'w-10 h-10 flex items-center justify-center rounded-full text-xl transition-colors',
+                'w-12 h-12 flex items-center justify-center rounded-full text-3xl transition-colors',
                 isSelected
                   ? 'bg-[var(--color-primary)] ring-2 ring-[var(--color-primary)] ring-offset-1'
                   : 'hover:bg-gray-100',
               ].join(' ')}
             >
-              {emoji}
+              {item.emoji}
             </button>
           );
         })}
