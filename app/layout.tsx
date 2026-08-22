@@ -4,6 +4,9 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'JustGet',
   description: 'A simple shopping list app',
+  icons: {
+    apple: '/logo.png',
+  },
 };
 
 export default function RootLayout({
