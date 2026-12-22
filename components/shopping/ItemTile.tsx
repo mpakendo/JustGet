@@ -83,15 +83,15 @@ export default function ItemTile({ item, deleteMode, onToggle, onDelete }: ItemT
         </button>
       )}
 
-      {/* Checkmark badge — only visible when active */}
-      {isActive && (
+      {/* Checkmark badge — only visible when inactive */}
+      {!isActive && (
         <span
           aria-hidden="true"
           style={{
             position: 'absolute',
             top: 8,
             right: 8,
-            color: '#fff',
+            color: 'var(--color-text-secondary)',
             fontSize: 12,
             fontWeight: 700,
             lineHeight: 1,

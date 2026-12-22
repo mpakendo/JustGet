@@ -22,8 +22,8 @@ and shared colour and radius values in [globals.css](../../app/globals.css).
 | New Item | Bottom sheet | Centred dialog |
 
 Each non-empty section has a heading and count aligned with the grid.
-Active tiles are blue with a checkmark and white text. Inactive tiles have a
-white background and grey text. Each tile shows the item's emoji and name.
+Active tiles are blue with white text. Inactive tiles have a
+white background and grey text and a checkmark. Each tile shows the item's emoji and name.
 
 ## Interactions
 

@@ -9,7 +9,7 @@ interface EmojiPickerProps {
 export default function EmojiPicker({ selectedEmoji, onSelect }: EmojiPickerProps) {
   return (
     <div
-      className="overflow-y-auto"
+      className="-mx-1 overflow-y-auto px-1 pb-1"
       style={{ maxHeight: '240px' }}
     >
       {EMOJI_CATALOGUE.map((group) => (

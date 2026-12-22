@@ -34,6 +34,7 @@ accessible name and indicate selection with a highlight and pressed state.
 | Select 🍺, then change “Beer” to “Corona” | The name changes and 🍺 stays selected |
 | Clear the name after selecting 🍺 | **Add** becomes disabled and 🍺 stays selected |
 | Pick 🥛 instead | The name becomes “Milk” and the selection changes to 🥛 |
+| Select an emoji at the left, right or bottom edge of the picker | The full blue selection ring is visible |
 | Close and reopen | The draft is blank with 🛍️ selected and suggestions enabled |
 
 [Matcher tests](../../__tests__/emojiData.test.ts) cover suggestions and the
